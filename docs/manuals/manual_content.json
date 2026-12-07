@@ -1,7 +1,7 @@
 {
   "app": "PanoForge / 360 AI Panorama Generator",
-  "version": "1.5.6",
-  "date": "2026年11月28日",
+  "version": "1.5.7",
+  "date": "2026年12月7日",
   "stem": "panoforge",
   "manual": [
     {
@@ -39,7 +39,7 @@
         ],
         [
           "box",
-        "WindowsではNode.jsを導入し、ZIPを展開して start_panorama_generator.bat をダブルクリックします。準備ができると既定のブラウザーにPanoForgeが開きます。"
+          "初回は、インターネットに接続してソースZIPをすべて展開し、start_panorama_generator.bat をダブルクリックします。バッチがNode.js・アプリの依存関係・MCP接続用のビルドを準備して、アプリを開きます。"
         ],
         [
           "link",

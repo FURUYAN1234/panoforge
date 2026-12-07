@@ -1,6 +1,6 @@
 # 360° AI Panorama Generator / 360度AIパノラマ生成ツール
 
-[Release notes / 更新内容](docs/releases/v1.5.6.md)
+[Release notes / 更新内容](docs/releases/v1.5.7.md)
 
 [Technical paper (English)](https://docs.google.com/document/d/1aFk4XwISx1ivyLjUes6-SM-_tk9UXMTfp-TN5EJN8QI/edit) · [技術論文（日本語）](https://docs.google.com/document/d/1ZJvao5kWwcHqGB7ARr22HWB7JxJsE8kej84WDVbpmZM/edit)
 
@@ -22,7 +22,7 @@ The red **Stop AI communication** button is enabled while AI work is running, in
 
 [![Download the Windows local app ZIP / Windows用ローカルアプリZIPをダウンロード](docs/assets/local-download-banner.png)](https://github.com/FURUYAN1234/panoforge/archive/refs/heads/master.zip)
 
-**Local app ZIP / ローカルアプリZIP:** Download and extract the entire ZIP, then double-click `start_panorama_generator.bat` on Windows. The launcher prepares Node.js, npm and app dependencies on first launch. Keep it open until the app appears. Internet access and the selected provider's API key are required for AI API features; API charges are separate. / ZIP全体をダウンロードしてすべて展開し、Windowsで `start_panorama_generator.bat` をダブルクリックします。初回は同じバッチがNode.js・npmと必要な部品を自動で準備し、そのままアプリを開きます。AIのAPI機能にはインターネット接続と利用する事業者のAPIキーが必要で、API利用料金は別途かかります。
+**Local app ZIP / ローカルアプリZIP:** Download and extract the entire ZIP, then double-click `start_panorama_generator.bat` on Windows. The launcher prepares Node.js, app dependencies and the MCP build on first launch. Keep it open until the app appears. Internet access and the selected provider's API key are required for AI API features; API charges are separate. / ZIP全体をダウンロードしてすべて展開し、Windowsで `start_panorama_generator.bat` をダブルクリックします。初回は同じバッチがNode.js・アプリの依存関係・MCP接続用のビルドを準備し、そのままアプリを開きます。AIのAPI機能にはインターネット接続と利用する事業者のAPIキーが必要で、API利用料金は別途かかります。
 
 
 Demo URL / デモサイト: [https://furuyan1234.github.io/panoforge/](https://furuyan1234.github.io/panoforge/)
@@ -38,7 +38,7 @@ Japanese A4 guides cover application operation and OpenAI / Gemini API setup. / 
 
 
 
-**v1.5.6** — AI-driven 360° panoramic background generation and expansion tool using Gemini & OpenAI API / Gemini API と OpenAI API を使用したAI駆動の360度パノラマ背景生成・拡張ツール (Dual-API)
+**v1.5.7** — AI-driven 360° panoramic background generation and expansion tool using Gemini & OpenAI API / Gemini API と OpenAI API を使用したAI駆動の360度パノラマ背景生成・拡張ツール (Dual-API)
 
 [!['ChatGPT Image 2026年6月25日 22_19_30'](https://github.com/user-attachments/assets/d850ac7f-aa1c-40cc-a378-b8c6673c726c)](https://youtu.be/pqYVxUUg0Cs?si=27g1I3tO2EuZkOuxJ)
 
@@ -59,7 +59,7 @@ It provides seamless 360-degree environments as background assets for manga and 
 
 ## Current Release Line / 現行仕様
 
-The current public line is **v1.5.6**. Both Gemini and OpenAI can generate panoramas. / 現行公開版は **v1.5.6** です。Gemini と OpenAI の両方でパノラマを生成できます。
+The current public line is **v1.5.7**. Both Gemini and OpenAI can generate panoramas. / 現行公開版は **v1.5.7** です。Gemini と OpenAI の両方でパノラマを生成できます。
 
 ### Spatial-Ledger Panorama Routine / 空間台帳パノラマ・ルーチン
 
@@ -201,7 +201,7 @@ Text Generation Fallback Pipeline (Gemini)**: / **テキスト生成・スタイ
 ### 💻 Local Launch (Windows) / ローカルでの起動
 
 1. **Download / ダウンロード**: Download (ZIP) or clone the source code from the repository. / リポジトリからソースコードをダウンロード（ZIP解凍）またはクローンします。
-2. **Run / 実行**: Double-click `start_panorama_generator.bat` in the extracted folder. It opens PanoForge in your default browser when the local server is ready. Install Node.js first. / 展開したフォルダー内の `start_panorama_generator.bat` をダブルクリックします。準備ができると既定のブラウザーでPanoForgeが開きます。Node.jsは事前に導入してください。
+2. **Run / 実行**: Double-click `start_panorama_generator.bat` in the extracted folder. It opens PanoForge in your default browser when the local server is ready. The launcher prepares Node.js on first use. / 展開したフォルダー内の `start_panorama_generator.bat` をダブルクリックします。準備ができると既定のブラウザーでPanoForgeが開きます。初回はバッチがNode.jsを準備します。
 3. **Start / 開始**: Required libraries will be installed automatically, and the browser will launch. / 必要なライブラリが自動インストールされ、ブラウザが立ち上がります。
 
 ### 🔑 About API Keys / 各種APIキーについて
@@ -210,6 +210,16 @@ Text Generation Fallback Pipeline (Gemini)**: / **テキスト生成・スタイ
 - The API key is **session-limited** (kept in memory only) and is NOT saved in the browser's local storage. / 入力したAPIキーは**セッション限定**（メモリ内のみ保持）であり、ブラウザのローカルストレージ等には一切保存されません。
 
 ---
+
+### Build from the command line / ソースから手動でビルドする
+
+For a development build with Node.js installed, install dependencies from both lockfiles and build the app. / Node.jsを使って開発する場合は、ソースの展開先で本体とMCPの依存関係を入れ、ビルドします。
+
+```powershell
+npm ci
+npm --prefix mcp ci
+npm run build
+```
 
 ## 💻 Tech Stack / 技術スタック
 
@@ -336,6 +346,13 @@ Developed by **FURU** / 開発：**FURU**
 | AI Tracer Nazori-kun / AIトレーサー なぞり君 | Replay inking and original-color fills in a browser / ブラウザーでペン入れと元色の彩色を再生 | [Web app / 公開アプリ](https://furuyan1234.github.io/ai-tracer-nazori-kun/) · [GitHub](https://github.com/FURUYAN1234/ai-tracer-nazori-kun) · [Guide / 解説](https://note.com/happy_duck780/n/n75301de9493a) |
 
 ## 📋 ChangeLog / 📋 更新履歴
+
+### v1.5.7 (2026-12-07)
+
+On Windows, `start_panorama_generator.bat` prepares Node.js, app dependencies and the MCP build. Codex can use the same runtime via the Windows MCP guide.
+
+Windowsでは `start_panorama_generator.bat` がNode.js・アプリの依存関係・MCP接続用のビルドを準備します。CodexもMCP導入ガイドの登録例から同じ実行環境を利用できます。
+
 
 ### v1.5.0 (2026-11-11)
 
