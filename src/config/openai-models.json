@@ -56,8 +56,9 @@
       "id": "gpt-5.6-sol",
       "label": "GPT-5.6 Sol",
       "group": "GPT-5.6",
-      "inputPriceUsdPerM": 4,
-      "outputPriceUsdPerM": 20,
+      "inputPriceUsdPerM": 5,
+      "outputPriceUsdPerM": 30,
+      "priceSnapshotDate": "2026-12-07",
       "description": "高い構成力を保ちつつAstraより節約"
     },
     {
