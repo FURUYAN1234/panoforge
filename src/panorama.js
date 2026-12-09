@@ -626,9 +626,15 @@ ${issues.map(issue => `- ${issue}`).join('\n')}`;
         this.requestSignal?.throwIfAborted();
 
         if (needsImage) {
-          const parts = (response.steps || []).flatMap(step => step.content || []).map(part =>
-            part.type === 'image' ? { inlineData: { data: part.data, mimeType: part.mime_type } } : { text: part.text });
-          response = { candidates: [{ content: { parts } }] };
+          const parts = (response.steps || [])
+            .filter(step => step.type === 'model_output')
+            .flatMap(step => step.content || []);
+          const images = parts.filter(part => part.type === 'image' && part.data && part.thought !== true);
+          if (response.status !== 'completed' || images.length !== 1) {
+            throw new Error('Geminiの完成画像を1枚受信できませんでした。');
+          }
+          const [{ data, mime_type: mimeType }] = images;
+          response = { candidates: [{ content: { parts: [{ inlineData: { data, mimeType } }] } }] };
         }
 
         if (!response.candidates || response.candidates.length === 0) {

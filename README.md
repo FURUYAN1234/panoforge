@@ -1,6 +1,6 @@
 # 360° AI Panorama Generator / 360度AIパノラマ生成ツール
 
-[Release notes / 更新内容](docs/releases/v1.5.7.md)
+[Release notes / 更新内容](docs/releases/v1.5.8.md)
 
 [Technical paper (English)](https://docs.google.com/document/d/1aFk4XwISx1ivyLjUes6-SM-_tk9UXMTfp-TN5EJN8QI/edit) · [技術論文（日本語）](https://docs.google.com/document/d/1ZJvao5kWwcHqGB7ARr22HWB7JxJsE8kej84WDVbpmZM/edit)
 
@@ -38,7 +38,7 @@ Japanese A4 guides cover application operation and OpenAI / Gemini API setup. / 
 
 
 
-**v1.5.7** — AI-driven 360° panoramic background generation and expansion tool using Gemini & OpenAI API / Gemini API と OpenAI API を使用したAI駆動の360度パノラマ背景生成・拡張ツール (Dual-API)
+**v1.5.8** — AI-driven 360° panoramic background generation and expansion tool using Gemini & OpenAI API / Gemini API と OpenAI API を使用したAI駆動の360度パノラマ背景生成・拡張ツール (Dual-API)
 
 [!['ChatGPT Image 2026年6月25日 22_19_30'](https://github.com/user-attachments/assets/d850ac7f-aa1c-40cc-a378-b8c6673c726c)](https://youtu.be/pqYVxUUg0Cs?si=27g1I3tO2EuZkOuxJ)
 
@@ -59,7 +59,7 @@ It provides seamless 360-degree environments as background assets for manga and 
 
 ## Current Release Line / 現行仕様
 
-The current public line is **v1.5.7**. Both Gemini and OpenAI can generate panoramas. / 現行公開版は **v1.5.7** です。Gemini と OpenAI の両方でパノラマを生成できます。
+The current public line is **v1.5.8**. Both Gemini and OpenAI can generate panoramas. / 現行公開版は **v1.5.8** です。Gemini と OpenAI の両方でパノラマを生成できます。
 
 ### Spatial-Ledger Panorama Routine / 空間台帳パノラマ・ルーチン
 
@@ -80,7 +80,7 @@ For OpenAI, the selected vision model (default GPT-6 Luna) extracts the inventor
 
 Gemini and OpenAI are independent execution paths. A Gemini request can retry only Gemini models, and an OpenAI request can retry only OpenAI models; neither provider is ever used as the other provider's fallback. Changing the configured provider clears the source image, generated panorama, viewer, and retry state. To continue after switching, create or upload a new source image under the newly selected provider. / GeminiとOpenAIは完全に独立した実行経路です。Geminiのリトライ先はGeminiモデルだけ、OpenAIのリトライ先はOpenAIモデルだけであり、相互にフォールバックすることはありません。設定プロバイダを切り替えた瞬間、元画像・生成済みパノラマ・ビューワー・再試行状態をすべて消去します。切替後に続ける場合は、新しく選択したプロバイダで元画像を生成またはアップロードしてください。
 
-* **Gemini image path / Gemini画像生成**: Nano Banana 2.1 (`gemini-nano-banana-2.1`) uses the Interactions API for image creation, panorama expansion and spatial repairs. The Model Chain display uses the same model configuration. / 画像生成・360度への拡張・空間の修正は、Nano Banana 2.1 (`gemini-nano-banana-2.1`) のInteractions APIを使用します。Model Chain表示も実行時と同じモデル設定を参照します。
+* **Gemini image path / Gemini画像生成**: Nano Banana 3 (`gemini-nano-banana-3`) uses the Interactions API for image creation, panorama expansion and spatial repairs. The Model Chain display uses the same model configuration. / 画像生成・360度への拡張・空間の修正は、Nano Banana 3 (`gemini-nano-banana-3`) のInteractions APIを使用します。Model Chain表示も実行時と同じモデル設定を参照します。
 * **OpenAI image path / OpenAI画像生成**: GPT Image 2.6 Sunburst/xhigh creates the base image and performs panorama expansion and masked edits. Provider failures stop without an automatic model fallback. / 元画像生成・360°拡張・マスク編集はGPT Image 2.6 Sunburst/xhighを使います。失敗時は自動モデル切替せず、原因を表示して停止します。
 * **Viewer and metadata / ビューワーとメタデータ**: The generated equirectangular image can be checked in the built-in Three.js viewer and exported with GPano metadata for 360-degree viewers. / 生成された正距円筒図法画像は内蔵Three.jsビューワーで確認でき、360度ビューア向けにGPanoメタデータ付きで保存できます。
 
@@ -97,7 +97,7 @@ Gemini and OpenAI are independent execution paths. A Gemini request can retry on
 ### 🧠 Dual-API Architecture / デュアルAPIアーキテクチャ
 The system supports both Gemini and OpenAI APIs and lets users select the engine for their task. / 本システムは、Gemini API と OpenAI API の両方をサポートし、用途に応じて切り替えて使用できるデュアルエンジン構造を採用しています。
 
-- **Gemini API (Google)**: Nano Banana 2.1 (`gemini-nano-banana-2.1`) generates images and expands source images through the Interactions API. / Nano Banana 2.1 (`gemini-nano-banana-2.1`) のInteractions APIで、画像生成と参照画像からのパノラマ拡張を行います。
+- **Gemini API (Google)**: Nano Banana 3 (`gemini-nano-banana-3`) generates images and expands source images through the Interactions API. / Nano Banana 3 (`gemini-nano-banana-3`) のInteractions APIで、画像生成と参照画像からのパノラマ拡張を行います。
 - **OpenAI API / OpenAIの画像生成**: GPT Image 2.6 Sunburst/xhigh creates and corrects images; no GPT Image 2.0 fallback remains. The selected Vision model analyzes input and continuity. / 生成と補正はGPT Image 2.6 Sunburst/xhighを使います。GPT Image 2.0への切替はありません。選択したVisionモデルが入力と連続性を検査します。
 
 #### ⚠️ OpenAI API Limitations / OpenAI APIモードの限界と注意事項
@@ -141,7 +141,7 @@ The system supports both Gemini and OpenAI APIs and lets users select the engine
 Following the philosophy of Super FURU AI 4-koma System, this system features a robust fallback mechanism (Zenith Protocol) that automatically switches to optimal alternative models upon API errors, rate limits, or safety filter blocks. / APIエラー、利用枠、安全フィルターによる停止時に、同じプロバイダー内の代替モデルへ切り替えるZenith Protocolを備えています。
 
 Image Generation Fallback Pipeline (Gemini)**: / **画像生成
-1. `gemini-nano-banana-2.1` (Nano Banana 2.1 / Interactions API)
+1. `gemini-nano-banana-3` (Nano Banana 3 / Interactions API)
 
 Text Generation Fallback Pipeline**: / **テキスト生成・スタイル提案
 - **Gemini**:
@@ -186,7 +186,7 @@ This system is not merely an image generation tool. It is a **spatial rendering 
 Following the philosophy of Super FURU AI 4-koma System, this system features a robust fallback mechanism (Zenith Protocol) that automatically switches to optimal alternative models upon API errors, rate limits, or safety filter blocks. / Super FURU AI 4-koma System の思想を踏襲し、APIエラー時や制限到達時、あるいは安全フィルタでのブロック時に自動的に最適な別モデルへフォールバックする仕組み（Zenith Protocol）を搭載しています。
 
 Image Generation Fallback Pipeline (Gemini)**: / **画像生成
-1. `gemini-nano-banana-2.1` (Nano Banana 2.1 / Interactions API)
+1. `gemini-nano-banana-3` (Nano Banana 3 / Interactions API)
 
 Text Generation Fallback Pipeline (Gemini)**: / **テキスト生成・スタイル提案
 1. `gemini-3.8-flash` (Primary / 第一候補)
@@ -345,7 +345,14 @@ Developed by **FURU** / 開発：**FURU**
 | Local Handoff MCP / ローカルの作業引き継ぎ | Resume work between Codex and Antigravity in the same project folder / 同じ作業フォルダーでCodexとAntigravityの作業を引き継ぐ | [GitHub](https://github.com/FURUYAN1234/local-handoff-mcp) · [Guide / 解説](https://note.com/happy_duck780/n/n806c7bc6de94) |
 | AI Tracer Nazori-kun / AIトレーサー なぞり君 | Replay inking and original-color fills in a browser / ブラウザーでペン入れと元色の彩色を再生 | [Web app / 公開アプリ](https://furuyan1234.github.io/ai-tracer-nazori-kun/) · [GitHub](https://github.com/FURUYAN1234/ai-tracer-nazori-kun) · [Guide / 解説](https://note.com/happy_duck780/n/n75301de9493a) |
 
+Nano Banana 3 Standard output at 1K / 2K / 4K is USD 0.0336 / 0.0504 / 0.113 per image, plus input and any text/thinking usage. / Nano Banana 3の通常画像出力は1K／2K／4Kで1枚当たり0.0336／0.0504／0.113米ドルです。入力やテキスト・推論の料金は別途かかります（2026年12月9日確認）。 [Gemini official pricing / Gemini公式料金](https://aistudio.google.com/docs/pricing#gemini-nano-banana-3)
+
 ## 📋 ChangeLog / 📋 更新履歴
+
+### v1.5.8 (2026-12-09)
+
+- Image creation, panorama expansion and spatial repair use Nano Banana 3 through Gemini Interactions. / 作画・パノラマ拡張・空間の修復にGemini Interactions APIのNano Banana 3を使用します。
+
 
 ### v1.5.7 (2026-12-07)
 

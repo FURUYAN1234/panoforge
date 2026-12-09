@@ -111,7 +111,7 @@ export const FALLBACK_CHAIN_HISTORY = [
     version: '1.4.5', date: '2026-10-07 JST',
     note: '画像生成・360度拡張・修正をNano Banana 2.1のInteractions APIへ更新。Model Chainも同じ定義に統一。',
     changes: [
-      { step: 'STEP 1 / STEP 2 (Gemini)', detail: 'gemini-nano-banana-2.1。廃止された2.5画像モデルへの自動切替を終了。' },
+      { step: 'STEP 1 / STEP 2 (Gemini)', detail: 'gemini-nano-banana-3。作画と継ぎ目の修復を同じモデルで実行。' },
     ],
   },
   {
