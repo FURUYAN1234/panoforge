@@ -12,8 +12,8 @@ test('catalog matches all canonical Nano IDs and prices while the product copy s
   const pricesById = (models) => new Map(models.map(({ id, inputPriceUsdPerM, outputPriceUsdPerM }) => [id, [inputPriceUsdPerM, outputPriceUsdPerM]]));
   // Products may intentionally prioritize the same models differently.
   assert.deepEqual(pricesById(OPENAI_MODELS.filter(({ id }) => canonical.models.some(model => model.id === id))), pricesById(canonical.models));
-  assert.equal(OPENAI_MODELS.length, 14);
-  assert.equal(OPENAI_MODELS[0].id, 'gpt-6.2-astra');
+  assert.equal(OPENAI_MODELS.length, 15);
+  assert.equal(OPENAI_MODELS[0].id, 'gpt-6.3-astra');
   const terra = OPENAI_MODELS.find(model => model.id === 'gpt-6.1-terra');
   assert.equal(terra.inputPriceUsdPerM, 1);
   assert.equal(terra.outputPriceUsdPerM, 5);

@@ -76,6 +76,6 @@ test('truncation, refusal, content filtering, auth and quota fail closed without
 test('displayed text and vision fallback chains contain the selectable runtime models', () => {
   for (const id of ['suggest-scene-openai', 'suggest-style-openai', 'step2-analyze-openai']) {
     const ids = FALLBACK_CHAINS.find((chain) => chain.id === id).models.map((model) => model.id);
-    assert.deepEqual(ids, ['gpt-6.2-astra', 'gpt-6-astra', 'gpt-6.2-sol', 'gpt-6.1-sol', 'gpt-6.1-terra', 'gpt-6-sol', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-6-luna', 'gpt-5.6-luna', 'gpt-4.1', 'gpt-4.1-mini', 'gpt-4.1-nano', 'gpt-4o']);
+    assert.deepEqual(ids, ['gpt-6.3-astra', 'gpt-6.2-astra', 'gpt-6-astra', 'gpt-6.2-sol', 'gpt-6.1-sol', 'gpt-6.1-terra', 'gpt-6-sol', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-6-luna', 'gpt-5.6-luna', 'gpt-4.1', 'gpt-4.1-mini', 'gpt-4.1-nano', 'gpt-4o']);
   }
 });

@@ -17,7 +17,7 @@ export function getOpenAIModelRoute(modelId = DEFAULT_OPENAI_MODEL_ID) {
 
 export function formatOpenAIModelPrice(modelId = DEFAULT_OPENAI_MODEL_ID) {
   const model = getOpenAIModel(modelId);
-  return `入力 $${model.inputPriceUsdPerM} / 出力 $${model.outputPriceUsdPerM} USD / 100万トークン（通常料金・${model.priceSnapshotDate || OPENAI_PRICE_SNAPSHOT_DATE}時点）`;
+  return `入力 $${model.inputPriceUsdPerM} / 出力 $${model.outputPriceUsdPerM} USD / 100万トークン（通常料金・${model.priceSnapshotDate || OPENAI_PRICE_SNAPSHOT_DATE}時点）${model.id === 'gpt-6.3-astra' ? '。入力272,000トークン超では、要求全体に入力 $16 / キャッシュ読取 $0.80 / 出力 $60（USD/100万トークン）が適用されます。' : ''}`;
 }
 
 export function formatOpenAIModelRouteStatus(event) {
