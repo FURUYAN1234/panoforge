@@ -1,6 +1,6 @@
 # 360° AI Panorama Generator / 360度AIパノラマ生成ツール
 
-[Release notes / 更新内容](docs/releases/v1.5.8.md)
+[Release notes / 更新内容](docs/releases/v1.5.9.md)
 
 [Technical paper (English)](https://docs.google.com/document/d/1aFk4XwISx1ivyLjUes6-SM-_tk9UXMTfp-TN5EJN8QI/edit) · [技術論文（日本語）](https://docs.google.com/document/d/1ZJvao5kWwcHqGB7ARr22HWB7JxJsE8kej84WDVbpmZM/edit)
 
@@ -38,7 +38,7 @@ Japanese A4 guides cover application operation and OpenAI / Gemini API setup. / 
 
 
 
-**v1.5.8** — AI-driven 360° panoramic background generation and expansion tool using Gemini & OpenAI API / Gemini API と OpenAI API を使用したAI駆動の360度パノラマ背景生成・拡張ツール (Dual-API)
+**v1.5.9** — AI-driven 360° panoramic background generation and expansion tool using Gemini & OpenAI API / Gemini API と OpenAI API を使用したAI駆動の360度パノラマ背景生成・拡張ツール (Dual-API)
 
 [!['ChatGPT Image 2026年6月25日 22_19_30'](https://github.com/user-attachments/assets/d850ac7f-aa1c-40cc-a378-b8c6673c726c)](https://youtu.be/pqYVxUUg0Cs?si=27g1I3tO2EuZkOuxJ)
 
@@ -59,11 +59,20 @@ It provides seamless 360-degree environments as background assets for manga and 
 
 ## Current Release Line / 現行仕様
 
-The current public line is **v1.5.8**. Both Gemini and OpenAI can generate panoramas. / 現行公開版は **v1.5.8** です。Gemini と OpenAI の両方でパノラマを生成できます。
+The current public line is **v1.5.9**. Both Gemini and OpenAI can generate panoramas. / 現行公開版は **v1.5.9** です。Gemini と OpenAI の両方でパノラマを生成できます。
+
+### Direct 360° generation with Gemini / Geminiで文章から360°を直接生成
+
+1. Connect Gemini, select **テキストから生成**, then enter a scene and a style. For example, try a red lighthouse in front, the sea to the left and pines to the right, in watercolor. / Geminiに接続し、**テキストから生成**でシーンと画風を指定します。例は「正面に赤い灯台、左に海、右に松林」と「水彩画」です。
+2. Select **文章から360°を直接生成**. Nano Banana 3 receives text only and a 21:9 aspect request. The full image is resampled to 2:1 without cropping. / **文章から360°を直接生成**を押すと、Nano Banana 3が元画像の生成・解析を省いて全周を描きます。21:9を指定して生成し、上下左右を切らずに2:1へ調整します。
+3. Gemini inspects the panorama and a perspective view of the rear join. A failed inspection triggers one additional generation and check, billed separately. If that fails, inspect the rejected image and rear view before retrying. / Geminiが全景と背面のつなぎ目を検査します。不合格時には有料の再生成と再検査を各1回行います。再度不合格の場合は「検査対象の画像を見る」で全景と背面を確認できます。
+4. Open **ビューワー** to check the horizon, rear, sky and floor. Lines and textures may converge at the poles. Download the full GPano JPEG for a 360° viewer. / **ビューワー**で水平線、背面、真上、足元を確認します。天井や床の模様が上下の中心に寄ることがあります。360°用には全景のJPEGをダウンロードしてください。GPano情報が付きます。
+
+To review composition first, select **元画像を生成して構図を確認**, then **360°パノラマに拡張**. Dropped images, OpenAI and the existing MCP base/expand actions retain their previous workflow. / 構図を先に確認する場合は**元画像を生成して構図を確認**を選び、プレビュー後に**360°パノラマに拡張**を押します。手持ちの画像を使う場合、OpenAI、MCPの元画像生成・拡張は従来どおりです。
 
 ### Spatial-Ledger Panorama Routine / 空間台帳パノラマ・ルーチン
 
-The panorama path is not a blind request to "extend in every direction." Before creating a panorama, the selected provider produces a bounded JSON spatial ledger for the source image: major objects, doors/windows and other openings, architectural structure, lighting, and scene density. The panorama prompt carries that ledger forward, so furniture placement, empty areas, structure, and light have an explicit continuity contract instead of relying only on a style description. / パノラマ拡張は、単に「360度に広げる」と依頼する処理ではありません。拡張前に選択中のプロバイダが、主要物体・ドアや窓などの開口部・建築構造・照明・情報量を限定JSONの空間台帳として抽出します。生成プロンプトにはこの台帳を引き継ぐため、家具の配置、余白、構造、光について明示的な連続性の契約を渡します。
+The image expansion path is not a blind request to "extend in every direction." Before creating a panorama, the selected provider produces a bounded JSON spatial ledger for the source image: major objects, doors/windows and other openings, architectural structure, lighting, and scene density. The panorama prompt carries that ledger forward, so furniture placement, empty areas, structure, and light have an explicit continuity contract instead of relying only on a style description. / パノラマ拡張は、単に「360度に広げる」と依頼する処理ではありません。拡張前に選択中のプロバイダが、主要物体・ドアや窓などの開口部・建築構造・照明・情報量を限定JSONの空間台帳として抽出します。生成プロンプトにはこの台帳を引き継ぐため、家具の配置、余白、構造、光について明示的な連続性の契約を渡します。
 
 1. **Base image / 元画像** — Create a text-to-image seed or accept a dropped image.
 2. **Spatial ledger / 空間台帳** — Extract only the scene facts needed for continuity. Duplicate entries are removed and malformed model JSON fails closed.
@@ -348,6 +357,10 @@ Developed by **FURU** / 開発：**FURU**
 Nano Banana 3 Standard output at 1K / 2K / 4K is USD 0.0336 / 0.0504 / 0.113 per image, plus input and any text/thinking usage. / Nano Banana 3の通常画像出力は1K／2K／4Kで1枚当たり0.0336／0.0504／0.113米ドルです。入力やテキスト・推論の料金は別途かかります（2026年12月9日確認）。 [Gemini official pricing / Gemini公式料金](https://aistudio.google.com/docs/pricing#gemini-nano-banana-3)
 
 ## 📋 ChangeLog / 📋 更新履歴
+
+### v1.5.9 (2026-12-11)
+
+- Gemini can now generate a 360° panorama directly from a scene and style. The viewer opens facing the center of the direct result. / Geminiではシーンと画風から360°を直接生成できます。ビューワーは直接生成した画像の中央を正面にして開きます。
 
 ### v1.5.8 (2026-12-09)
 

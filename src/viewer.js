@@ -90,6 +90,12 @@ export class PanoramaViewer {
     this._animate();
   }
 
+  // 反転した球面の経度中央は -X。プレビュー中の自動回転を持ち越さない。
+  facePanoramaCenter() {
+    this.camera.position.set(0.1, 0, 0);
+    this.controls.update();
+  }
+
   /**
    * equirectangular画像をロードして表示
    * @param {string} dataUrl - 画像のdata: URL

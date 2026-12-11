@@ -447,6 +447,65 @@ export class PanoramaEngine {
     return assessment;
   }
 
+  async generateDirectPanorama(scene, style, onProgress) {
+    if (this.activeEngine !== 'gemini' || !this.isReady()) throw new Error('Gemini APIに接続してください。');
+    if (!scene?.trim() || !style?.trim()) throw new Error('シーンとスタイルを入力してください。');
+    const description = JSON.stringify({ scene, style });
+    let issues = [];
+    for (let attempt = 0; attempt < 2; attempt++) {
+      this.requestSignal?.throwIfAborted();
+      onProgress?.('generate', attempt);
+      const prompt = `Generate a single seamless 360° equirectangular panorama for a spherical viewer.
+Scene and style: ${description}
+Fill the entire 21:9 canvas with the whole sphere. Longitude spans exactly 360 degrees, latitude spans 180 degrees. Horizon at mid-height, zenith at top, nadir at bottom. The viewer maps the full width and height to the sphere. No cropping, panels, black bars, text, watermark or people.
+Use one level camera. The center faces forward. Both edges meet behind the camera: align all paths, surfaces, light and horizon across this boundary. Preserve distinct landmarks only once. Avoid cutting complex objects at the seam.${attempt ? '\nCorrect these visible defects: ' + JSON.stringify(issues) : ''}`;
+      const response = await this._callWithFallback(IMAGE_MODELS, 'image', {
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        config: { responseModalities: ['IMAGE', 'TEXT'] },
+        panoramaAspect: '21:9',
+      }, GEMINI_IMAGE_TIMEOUT_MS);
+      onProgress?.('normalize');
+      const panorama = await this._normalizeDirectPanorama(this._extractImage(response));
+      const seamView = await this._createPanoramaSeamView(panorama);
+      this.requestSignal?.throwIfAborted();
+      onProgress?.('qa');
+      const qa = await this._checkDirectPanorama(panorama, seamView, description);
+      if (qa.verdict === 'pass') return panorama;
+      issues = qa.issues;
+      if (attempt === 1) {
+        throw Object.assign(new Error(issues.join('\n') || '全周のつながりを確認できませんでした。'),
+          { code: 'panorama_quality_rejected', panorama, seamView });
+      }
+    }
+  }
+
+  async _normalizeDirectPanorama(raw) {
+    const image = await loadPanoramaImage(raw);
+    const { naturalWidth: width, naturalHeight: height } = image;
+    if (width < 1024 || width / height < 1.95 || width / height > 2.5) {
+      throw new Error(`全天球用の横長画像を取得できませんでした（${width}×${height}）。`);
+    }
+    // Keep every longitude and latitude. Cropping loses the wrap connection.
+    const canvas = makeCanvas(width - width % 2, Math.floor(width / 2));
+    const ctx = canvas.getContext('2d');
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+    console.info(`Direct panorama: ${width}×${height} → ${canvas.width}×${canvas.height}`);
+    return { base64: canvas.toDataURL('image/png').split(',')[1], mimeType: 'image/png' };
+  }
+
+  async _checkDirectPanorama(panorama, seamView, description) {
+    const prompt = `Inspect the first image as a full 360° equirectangular panorama. The second is a perspective view of its back, centered on the left/right join. It shows the same scene, not extra objects.
+Scene and style: ${description}
+Check for genuine breaks in paths, walls, horizon or lighting across the center of the second image, a flat cropped view instead of a whole sphere, large missing or repeated landmarks, or obvious structural impossibilities. Polar stretching in image one is expected. Ignore minor artistic differences. Only retry for a visible material defect. Reply in JSON only: {"verdict":"pass" or "retry","issues":["specific issue in Japanese"]}. Use [] for pass.`;
+    const response = await this._callWithFallback(TEXT_MODELS, 'text', {
+      contents: [{ role: 'user', parts: [panorama, seamView].map(image =>
+        ({ inlineData: { mimeType: image.mimeType, data: image.base64 } })).concat({ text: prompt }) }],
+      config: { responseModalities: ['TEXT'] },
+    }, OPENAI_VISION_TIMEOUT_MS);
+    return parseSpatialQa(response.candidates[0].content?.parts?.find(part => part.text)?.text);
+  }
+
   async _createPanoramaSeamView(panorama) {
     const image = await loadPanoramaImage(panorama);
     const source = makeCanvas(image.naturalWidth, image.naturalHeight);
@@ -610,7 +669,8 @@ ${issues.map(issue => `- ${issue}`).join('\n')}`;
             input: requestConfig.contents.flatMap(content => content.parts).map(part => part.inlineData
               ? { type: 'image', mime_type: part.inlineData.mimeType, data: part.inlineData.data }
               : { type: 'text', text: part.text }),
-            response_format: { type: 'image', mime_type: 'image/jpeg' },
+            response_format: { type: 'image', mime_type: 'image/jpeg',
+              ...(requestConfig.panoramaAspect ? { aspect_ratio: requestConfig.panoramaAspect } : {}) },
           }, {
             // The public browser endpoint rejects this SDK default during CORS preflight.
             headers: { 'Api-Revision': null },

@@ -48,6 +48,24 @@ export const FALLBACK_CHAINS = [
     models: OPENAI_MODELS.map((model, index) => ({ id: model.id, label: `OpenAI ${index === 0 ? 'Primary' : 'Backup'}: ${model.label}` }))
   },
   {
+    id: 'direct-gemini',
+    step: 'Direct 360°',
+    label: 'Text to panorama / 文章から360°を直接生成',
+    description: '元画像の作成と解析を省き、21:9の全景を生成。2:1に調整後、全景と背面を検査し、不合格時は1回再生成します。',
+    provider: 'Gemini',
+    sourceFile: 'src/panorama.js',
+    models: GEMINI_IMAGE_MODELS
+  },
+  {
+    id: 'direct-qa-gemini',
+    step: 'Direct 360°',
+    label: 'Panorama inspection / 全景と背面の検査',
+    description: '全景と、左右端のつなぎ目を中心にした背面の画像を確認します。',
+    provider: 'Gemini',
+    sourceFile: 'src/panorama.js',
+    models: GEMINI_TEXT_MODELS
+  },
+  {
     id: 'step1-gemini',
     step: 'STEP 1',
     label: 'Image Generation / 画像生成',

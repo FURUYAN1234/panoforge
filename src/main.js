@@ -94,6 +94,8 @@ const dom = {
   styleChips: $$('.chip'),
   styleInput: $('#style-input'),
   styleAiBtn: $('#style-ai-btn'),
+  directGroup: $('#gemini-direct'),
+  directBtn: $('#direct-btn'),
   generateImageBtn: $('#generate-image-btn'),
   // Step 1 プレビュー: 生成画像
   previewSection: $('#preview-section'),
@@ -200,9 +202,12 @@ document.querySelector('.header-right')?.prepend(viewerBtn);
 // ============================
 // ブラウザautocompleteを即時+遅延で強制排除
 dom.styleInput.value = '';
-setTimeout(() => { dom.styleInput.value = ''; }, 100);
-setTimeout(() => { dom.styleInput.value = ''; }, 500);
-setTimeout(() => { dom.styleInput.value = ''; }, 1500);
+// A verified local session can unlock the form before the last timer fires.
+for (const delay of [100, 500, 1500]) {
+  setTimeout(() => {
+    if (state.appLocked && !state.activeProvider) dom.styleInput.value = '';
+  }, delay);
+}
 dom.apiModalOverlay.classList.remove('hidden');
 dom.apiKeyInput.focus();
 setAppLocked(true);
@@ -570,6 +575,7 @@ dom.dlPanorama.addEventListener('click', () => {
 dom.openViewerBtn.addEventListener('click', () => {
   if (!state.panoDataUrl) return;
   openPanoInViewer(state.panoDataUrl, false);
+  if (dom.panoPreviewSection.dataset.source === 'text') viewer.facePanoramaCenter();
 });
 
 async function downloadPng(dataUrl, filename) {
@@ -708,6 +714,8 @@ function openPanoInViewer(dataUrl, isDirect) {
   dom.btnSaveOriginal.classList.toggle('hidden', isDirect);
   dom.inputCard.classList.add('hidden');
   dom.viewerSection.classList.remove('hidden');
+  // The previous form can be much taller than the viewer on small screens.
+  window.scrollTo({ top: 0, behavior: 'instant' });
   setTimeout(() => window.dispatchEvent(new Event('resize')), 100);
 }
 
@@ -720,12 +728,18 @@ function updateButtons() {
   const hasPrompt = dom.scenePrompt.value.trim().length > 0;
   const hasStyle = dom.styleInput.value.trim().length > 0;
   dom.generateImageBtn.disabled = !(hasApi && hasPrompt && hasStyle);
+  const gemini = engine.activeEngine === 'gemini';
+  dom.directGroup.classList.toggle('hidden', !gemini);
+  $('#gemini-tip').classList.toggle('hidden', !gemini || state.activeTab !== 'drop');
+  dom.directBtn.disabled = !gemini || dom.generateImageBtn.disabled || aiOperations.state().active;
+  dom.generateImageBtn.lastElementChild.textContent = gemini ? '元画像を生成して構図を確認' : 'まず画像を生成';
   dom.styleAiBtn.disabled = !(hasApi && hasPrompt);
   dom.sceneAiBtn.disabled = !hasApi;
 
   // 360°拡張ボタン
   const hasInput = state.inputImageBase64 !== null;
   dom.generateBtn.disabled = !(hasApi && hasInput);
+  dom.generateBtn.classList.toggle('hidden', gemini && state.activeTab === 'generate' && !hasInput);
 }
 
 // ============================
@@ -805,27 +819,44 @@ async function executeImageGeneration(forMcp = false) {
 // ============================
 dom.generateBtn.addEventListener('click', () => executePanoramaExpansion());
 
-async function executePanoramaExpansion(forMcp = false) {
-  if (!state.inputImageBase64) return;
+dom.directBtn.addEventListener('click', () => executePanoramaExpansion(false, true));
+
+async function executePanoramaExpansion(forMcp = false, direct = false) {
+  const scene = dom.scenePrompt.value.trim();
+  const style = dom.styleInput.value.trim();
+  if (direct ? engine.activeEngine !== 'gemini' || !scene || !style : !state.inputImageBase64) return;
   if (aiOperations.state().active) return;
   const operation=aiOperations.begin();
   const api=engine.forOperation(operation);
-  state.lastAction = () => executePanoramaExpansion();
+  state.lastAction = () => executePanoramaExpansion(false, direct);
   const isOpenAI = engine.activeEngine === 'openai';
   const subText = isOpenAI ? '入力画像を分析しています...\n（※OpenAIモードでは最大10分かかることがあります）' : '入力画像を分析しています...';
 
-  showProcessing('パノラマ拡張中...', subText, [
-    { id: 'analyze', label: '🔍 画像分析' },
-    { id: 'generate', label: '🌐 360°拡張生成' },
-    { id: 'seamfix', label: isOpenAI ? '🔧 つなぎ目の準備・補正' : '🔧 つなぎ目の調整（Split-Swap・ブレンド）' },
-    ...(isOpenAI ? [{ id: 'qa', label: '🔎 360°画像とつなぎ目の検査' }] : []),
-    { id: 'render', label: '💻 ビューワー準備' },
-  ], isOpenAI);
+  if (direct) {
+    showProcessing('文章から360°を直接生成中', '元画像を介さずに全周を描きます。', [
+      { id: 'generate', label: 'Nano Banana 3 で全周を生成' },
+      { id: 'seamfix', label: '2:1に調整' },
+      { id: 'qa', label: '全景と背面の検査' },
+      { id: 'render', label: 'ビューワー準備' },
+    ]);
+  } else {
+    showProcessing('パノラマ拡張中...', subText, [
+      { id: 'analyze', label: '🔍 画像分析' },
+      { id: 'generate', label: '🌐 360°拡張生成' },
+      { id: 'seamfix', label: isOpenAI ? '🔧 つなぎ目の準備・補正' : '🔧 つなぎ目の調整（Split-Swap・ブレンド）' },
+      ...(isOpenAI ? [{ id: 'qa', label: '🔎 360°画像とつなぎ目の検査' }] : []),
+      { id: 'render', label: '💻 ビューワー準備' },
+    ], isOpenAI);
+  }
 
   try {
     const onProgress = (step, detail) => {
       operation.check();
-      if (step === 'analyze') {
+      if (step === 'normalize') {
+        setStepState('generate', 'done');
+        setStepState('seamfix', 'active');
+        dom.processingSub.textContent = '全周を残して2:1に整えています…';
+      } else if (step === 'analyze') {
         setStepState('analyze', 'active');
       } else if (step === 'generate') {
         setStepState('analyze', 'done');
@@ -835,6 +866,9 @@ async function executePanoramaExpansion(forMcp = false) {
         dom.processingSub.innerHTML = isOpenAI 
           ? 'AIが360°背景を生成しています...<br>（※OpenAIモードでは最大10分かかることがあります）'
           : 'AIが360°背景を生成しています...';
+        if (direct) dom.processingSub.textContent = detail
+          ? '検査で見つかった問題をもとに再生成しています（1/1）…'
+          : 'Nano Banana 3 が文章から直接描いています…';
       } else if (step === 'splitswap') {
         setStepState('generate', 'done');
         setStepState('seamfix', 'active');
@@ -856,9 +890,10 @@ async function executePanoramaExpansion(forMcp = false) {
       }
     };
 
-    const result = await abortable(api.expandToPanorama(
-      state.inputImageBase64, state.inputImageMime, onProgress
-    ), operation.signal);
+    const task = direct
+      ? api.generateDirectPanorama(scene, style, onProgress)
+      : api.expandToPanorama(state.inputImageBase64, state.inputImageMime, onProgress);
+    const result = await abortable(task, operation.signal);
 
     setStepState('seamfix', 'done');
     setStepState('qa', 'done');
@@ -873,6 +908,8 @@ async function executePanoramaExpansion(forMcp = false) {
     state.panoDataUrl = dataUrl;
 
     // Step 2 プレビューにパノラマ画像をセット
+    dom.panoPreviewSection.dataset.source = direct ? 'text' : 'image';
+    dom.panoPreviewSection.querySelector('h3').textContent = direct ? '360°パノラマ（直接生成）' : '🌐 360°パノラマ画像';
     dom.panoPreviewImage.src = dataUrl;
     dom.panoPreviewSection.classList.remove('hidden');
 
@@ -892,7 +929,7 @@ async function executePanoramaExpansion(forMcp = false) {
     await sleep(300);
     operation.check();
     hideProcessing();
-    // ビューワーには自動遷移せず、メニュー画面に留まる（ユーザーがビューワーボタンで開く）
+    if (direct) dom.panoPreviewSection.scrollIntoView({ block: 'nearest' });
     return dataUrl;
 
   } catch (error) {
@@ -902,7 +939,7 @@ async function executePanoramaExpansion(forMcp = false) {
       if (forMcp) throw error;
       return;
     }
-    console.error('パノラマ拡張エラー:', error);
+    console.error(direct ? 'パノラマ直接生成エラー:' : 'パノラマ拡張エラー:', error);
     hideProcessing();
     if (error.code === 'panorama_quality_rejected') {
       showError('360°画像の品質検査で停止しました', error.message);

@@ -1,0 +1,56 @@
+{
+  "priceSnapshotDate": "2026-12-11",
+  "priceSnapshotSource": "https://developers.openai.com/api/docs/pricing",
+  "models": [
+    {
+      "id": "gpt-6-astra",
+      "inputPriceUsdPerM": 10,
+      "outputPriceUsdPerM": 50
+    },
+    {
+      "id": "gpt-6.2-astra",
+      "inputPriceUsdPerM": 8,
+      "outputPriceUsdPerM": 40
+    },
+    {
+      "id": "gpt-6.2-sol",
+      "inputPriceUsdPerM": 2,
+      "outputPriceUsdPerM": 10
+    },
+    {
+      "id": "gpt-6.1-sol",
+      "inputPriceUsdPerM": 2,
+      "outputPriceUsdPerM": 10
+    },
+    {
+      "id": "gpt-6.1-terra",
+      "inputPriceUsdPerM": 1,
+      "outputPriceUsdPerM": 5
+    },
+    {
+      "id": "gpt-6-sol",
+      "inputPriceUsdPerM": 2,
+      "outputPriceUsdPerM": 10
+    },
+    {
+      "id": "gpt-5.6-sol",
+      "inputPriceUsdPerM": 5,
+      "outputPriceUsdPerM": 30
+    },
+    {
+      "id": "gpt-5.6-terra",
+      "inputPriceUsdPerM": 2,
+      "outputPriceUsdPerM": 12
+    },
+    {
+      "id": "gpt-6-luna",
+      "inputPriceUsdPerM": 0.1,
+      "outputPriceUsdPerM": 0.5
+    },
+    {
+      "id": "gpt-5.6-luna",
+      "inputPriceUsdPerM": 0.2,
+      "outputPriceUsdPerM": 1.2
+    }
+  ]
+}
