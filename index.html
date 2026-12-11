@@ -7,14 +7,14 @@
 <style id="app-frame-guard">html{display:none!important}</style>
 <script>if(window.top===window.self){document.getElementById('app-frame-guard').remove();}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>360° AI Panorama Generator v1.5.8</title>
-  <meta name="description" content="1枚の画像から360°パノラマ背景をAIで自動生成。ビューワー＆HDキャプチャツール搭載。" />
+  <title>360° AI Panorama Generator v1.5.9</title>
+  <meta name="description" content="文章からGeminiで直接生成、または1枚の画像から360°パノラマ背景をAIで拡張。ビューワー＆HDキャプチャツール搭載。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌐</text></svg>" />
-  <script type="module" crossorigin src="./assets/index-DKGF3D6Y.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BsF8whS2.css">
+  <script type="module" crossorigin src="./assets/index-BARWrDeO.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-rvzdDZka.css">
 </head>
 <body>
   <header id="app-header">
@@ -35,7 +35,7 @@
     <div class="header-left">
       <span class="logo-icon">🌐</span>
       <h1 class="logo-text" style="font-size:1.1rem; line-height:1.2;">360° AI Panorama Generator</h1>
-      <span class="version-badge">v1.5.8</span>
+      <span class="version-badge">v1.5.9</span>
       <div id="api-status-badge" class="header-status">
         <span id="api-key-status" class="status-dot" title="未接続"></span>
         <span id="api-status-text">未接続</span>
@@ -64,6 +64,7 @@
         </button>
       </div>
 
+      <p id="gemini-tip" class="hidden">画像がなくても作れます。「テキストから生成」でシーンと画風を選び、360°を直接生成できます。</p>
       <!-- ドロップゾーン -->
       <div id="drop-zone" class="tab-content active">
         <div class="drop-area" id="drop-area">
@@ -219,6 +220,10 @@
               <button id="style-ai-btn" class="style-ai-btn" title="AIがシーンに合ったスタイルを提案">✨ AI提案</button>
             </div>
           </div>
+          <div id="gemini-direct" class="hidden">
+            <button id="direct-btn" class="primary-btn" aria-describedby="direct-help" disabled>文章から360°を直接生成</button>
+            <p id="direct-help">Nano Banana 3 が元画像なしで全周を描きます。21:9の全景を切り取らずに2:1に整え、背面のつなぎ目も検査します。不合格のときは自動で1回だけ再生成します（追加料金がかかります）。</p>
+          </div>
           <!-- 画像生成ボタン -->
           <button id="generate-image-btn" class="generate-image-btn" disabled>
             <span>🎨</span><span>まず画像を生成</span>
@@ -249,7 +254,7 @@
       <!-- Step 2 プレビュー: 360°パノラマ画像 -->
       <div id="pano-preview-section" class="dual-preview-section hidden">
         <div class="preview-header">
-          <h3>🌐 360°パノラマ画像</h3>
+          <h3 aria-live="polite">🌐 360°パノラマ画像</h3>
           <div class="preview-actions">
             <button id="dl-panorama" class="preview-dl-btn" title="360°画像をダウンロード">📥 ダウンロード</button>
             <button id="open-viewer-btn" class="preview-viewer-btn" title="ビューワーで開く">👁 ビューワー</button>
@@ -328,7 +333,7 @@
   <div id="api-modal-overlay" class="modal-overlay hidden">
     <div class="modal-card glass-card">
       <div class="modal-header">
-        <h3>🔑 API Key 設定 <span class="version-badge">v1.5.8</span></h3>
+        <h3>🔑 API Key 設定 <span class="version-badge">v1.5.9</span></h3>
         <button id="api-modal-close" class="modal-close-btn">✕</button>
       </div>
       <form id="api-key-form" autocomplete="off">
