@@ -4,7 +4,7 @@ import { abortable } from './lib/aiOperation.js';
 // Zenith-Style フォールバック + 2段階生成
 // ============================================
 
-import { GoogleGenAI } from '@google/genai';
+import { createGeminiClient } from './lib/gemini-client.js';
 import { GEMINI_IMAGE_MODELS as IMAGE_MODELS } from './lib/gemini-image-models.js';
 import { GEMINI_TEXT_MODELS as TEXT_MODELS } from './lib/fallback-chain-data.js';
 import {
@@ -105,7 +105,7 @@ export class PanoramaEngine {
       return 'openai';
     } else {
       try {
-        this.geminiClient = new GoogleGenAI({ apiKey: key });
+        this.geminiClient = createGeminiClient(key);
         this.openAIKey = null;
         this.activeEngine = 'gemini';
         this.credentialStatus = 'unverified';
@@ -672,14 +672,11 @@ ${issues.map(issue => `- ${issue}`).join('\n')}`;
             response_format: { type: 'image', mime_type: 'image/jpeg',
               ...(requestConfig.panoramaAspect ? { aspect_ratio: requestConfig.panoramaAspect } : {}) },
           }, {
-            // The public browser endpoint rejects this SDK default during CORS preflight.
-            headers: { 'Api-Revision': null },
             timeout: timeoutMs,
-            maxRetries: 0,
             signal: this.requestSignal,
           }) : this.geminiClient.models.generateContent({
             model: tier.id, ...requestConfig,
-            config: { ...requestConfig.config, abortSignal: this.requestSignal },
+            config: { ...requestConfig.config, abortSignal: this.requestSignal }, timeout: timeoutMs,
           }),
           timeoutMs
         ), this.requestSignal);
@@ -723,7 +720,7 @@ ${issues.map(issue => `- ${issue}`).join('\n')}`;
         return response;
       } catch (err) {
         this.requestSignal?.throwIfAborted();
-        const classified = classifyGeminiSdkAccessError(err);
+        const classified = err?.terminal ? err : classifyGeminiSdkAccessError(err);
         if (classified?.code === 'API_KEY_REJECTED') throw classified;
         if (classified) accessError = classified;
         const msg = classified?.message || err?.message || String(err);
