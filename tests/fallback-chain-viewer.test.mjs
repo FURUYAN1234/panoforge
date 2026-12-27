@@ -5,7 +5,7 @@ import { FALLBACK_CHAINS } from '../src/lib/fallback-chain-data.js';
 import { readFileSync } from 'node:fs';
 
 test('Gemini suggestion runtime and model viewer share the supported stable catalog', () => {
-  const expected=['gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite','gemini-3.1-flash-lite'];
+  const expected=['gemini-helium','gemini-3.6-flash','gemini-3.5-flash-lite','gemini-3.1-flash-lite'];
   for (const chain of FALLBACK_CHAINS.filter(chain=>chain.id.endsWith('-gemini') && chain.id.startsWith('suggest-'))) {
     assert.deepEqual(chain.models.map(model=>model.id),expected);
   }

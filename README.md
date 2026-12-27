@@ -1,6 +1,6 @@
 # 360° AI Panorama Generator / 360度AIパノラマ生成ツール
 
-[Release notes / 更新内容](docs/releases/v1.6.0.md)
+[Release notes / 更新内容](docs/releases/v1.6.1.md)
 
 [Technical paper (English)](https://docs.google.com/document/d/1aFk4XwISx1ivyLjUes6-SM-_tk9UXMTfp-TN5EJN8QI/edit) · [技術論文（日本語）](https://docs.google.com/document/d/1ZJvao5kWwcHqGB7ARr22HWB7JxJsE8kej84WDVbpmZM/edit)
 
@@ -14,7 +14,7 @@ The red **Stop AI communication** button is enabled while AI work is running, in
 
 
 
-**Gemini model route / Geminiモデル候補**: `gemini-3.8-flash` → `gemini-3.6-flash` → `gemini-3.5-flash-lite` → `gemini-3.1-flash-lite`. Explicit stable IDs avoid the December 1, 2026 redirects; image-generation models keep their dedicated routes. / 2026年12月1日の旧モデル自動転送に依存しないよう、現行GAモデルを明示します。画像生成は専用のモデル経路を使います。
+**Gemini model route / Geminiモデル候補**: `gemini-helium` → `gemini-3.6-flash` → `gemini-3.5-flash-lite` → `gemini-3.1-flash-lite`. Explicit stable IDs avoid the December 1, 2026 redirects; image-generation models keep their dedicated routes. / 2026年12月1日の旧モデル自動転送に依存しないよう、現行GAモデルを明示します。画像生成は専用のモデル経路を使います。
 
 > **MIT License; your outputs remain yours.** You may use, modify, redistribute and sell the app, including in paid products and services, without individual permission from FURU. Retain the copyright and MIT license notices in copies or substantial portions of the software. External API fees and third-party terms are separate. / **アプリはMITライセンス。成果物の権利は従来どおり利用者に帰属します。** アプリの利用・改変・再配布・販売、有料商品やサービスへの組み込みに、FURUへの個別許可は不要です。ソフトウェアの複製または重要な部分には著作権表示とMITの許諾表示を残してください。外部API料金と第三者の条件は別です。
 
@@ -38,7 +38,7 @@ Japanese A4 guides cover application operation and OpenAI / Gemini API setup. / 
 
 
 
-**v1.6.0** — AI-driven 360° panoramic background generation and expansion tool using Gemini & OpenAI API / Gemini API と OpenAI API を使用したAI駆動の360度パノラマ背景生成・拡張ツール (Dual-API)
+**v1.6.1** — AI-driven 360° panoramic background generation and expansion tool using Gemini & OpenAI API / Gemini API と OpenAI API を使用したAI駆動の360度パノラマ背景生成・拡張ツール (Dual-API)
 
 [!['ChatGPT Image 2026年6月25日 22_19_30'](https://github.com/user-attachments/assets/d850ac7f-aa1c-40cc-a378-b8c6673c726c)](https://youtu.be/pqYVxUUg0Cs?si=27g1I3tO2EuZkOuxJ)
 
@@ -59,7 +59,7 @@ It provides seamless 360-degree environments as background assets for manga and 
 
 ## Current Release Line / 現行仕様
 
-The current public line is **v1.6.0**. Both Gemini and OpenAI can generate panoramas. / 現行公開版は **v1.6.0** です。Gemini と OpenAI の両方でパノラマを生成できます。
+The current public line is **v1.6.1**. Both Gemini and OpenAI can generate panoramas. / 現行公開版は **v1.6.1** です。Gemini と OpenAI の両方でパノラマを生成できます。
 
 ### Direct 360° generation with Gemini / Geminiで文章から360°を直接生成
 
@@ -154,7 +154,7 @@ Image Generation Fallback Pipeline (Gemini)**: / **画像生成
 
 Text Generation Fallback Pipeline**: / **テキスト生成・スタイル提案
 - **Gemini**:
-  1. `gemini-3.8-flash` (Primary / 第一候補)
+  1. `gemini-helium` (Primary / 第一候補)
   2. `gemini-3.6-flash` (Backup / 代替候補)
   3. `gemini-3.5-flash-lite` (Lower-cost fallback / 低コスト候補)
   4. `gemini-3.1-flash-lite` (Fallback / 最終候補)
@@ -198,7 +198,7 @@ Image Generation Fallback Pipeline (Gemini)**: / **画像生成
 1. `gemini-nano-banana-3` (Nano Banana 3 / Interactions API)
 
 Text Generation Fallback Pipeline (Gemini)**: / **テキスト生成・スタイル提案
-1. `gemini-3.8-flash` (Primary / 第一候補)
+1. `gemini-helium` (Primary / 第一候補)
 2. `gemini-3.6-flash` (Backup / 代替候補)
 3. `gemini-3.5-flash-lite` (Lower-cost fallback / 低コスト候補)
 4. `gemini-3.1-flash-lite` (Fallback / 最終候補)
@@ -359,6 +359,12 @@ Developed by **FURU** / 開発：**FURU**
 Nano Banana 3 Standard output at 1K / 2K / 4K is USD 0.0336 / 0.0504 / 0.113 per image, plus input and any text/thinking usage. / Nano Banana 3の通常画像出力は1K／2K／4Kで1枚当たり0.0336／0.0504／0.113米ドルです。入力やテキスト・推論の料金は別途かかります（2026年12月9日確認）。 [Gemini official pricing / Gemini公式料金](https://aistudio.google.com/docs/pricing#gemini-nano-banana-3)
 
 ## 📋 ChangeLog / 📋 更新履歴
+
+### v1.6.1 (2026-12-27)
+
+Gemini now starts with **Gemini Helium** (`gemini-helium`) for scene and style suggestions. / Gemini利用時はシーンとスタイルの提案に **Gemini Helium**（`gemini-helium`）を最初に使います。
+
+[Standard pricing / 標準料金](https://aistudio.google.com/docs/pricing#gemini-helium) (2026-12-27) — USD per million tokens / 100万トークンあたりの米ドル単価。Input / 入力 $1.50 · Cached input / キャッシュ入力 $0.075 · Output including thinking / 思考を含む出力 $7.50.
 
 ### v1.6.0 (2026-12-14)
 

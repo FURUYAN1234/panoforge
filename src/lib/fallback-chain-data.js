@@ -4,7 +4,7 @@ import { GEMINI_IMAGE_MODELS } from './gemini-image-models.js';
 
 // 実行と表示が同じ現行GAモデル順を使う。
 export const GEMINI_TEXT_MODELS = [
-  { id: 'gemini-3.8-flash', label: 'Tier1: Gemini 3.8 Flash' },
+  { id: 'gemini-helium', label: 'Tier1: Gemini Helium' },
   { id: 'gemini-3.6-flash', label: 'Tier2: Gemini 3.6 Flash' },
   { id: 'gemini-3.5-flash-lite', label: 'Tier3: Gemini 3.5 Flash-Lite' },
   { id: 'gemini-3.1-flash-lite', label: 'Tier4: Gemini 3.1 Flash-Lite' },
@@ -15,7 +15,7 @@ export const FALLBACK_CHAINS = [
     id: 'suggest-scene-gemini',
     step: 'AI Suggestion',
     label: 'Scene Suggestion / シーン提案',
-    description: 'ランダムなシーン説明を提案する。Gemini 3.8 Flashから、表示された現行GAモデルの順に試行します。',
+    description: 'ランダムなシーン説明を提案する。Gemini Heliumから、表示された現行GAモデルの順に試行します。',
     provider: 'Gemini',
     sourceFile: 'src/panorama.js',
     models: GEMINI_TEXT_MODELS
@@ -33,7 +33,7 @@ export const FALLBACK_CHAINS = [
     id: 'suggest-style-gemini',
     step: 'AI Suggestion',
     label: 'Style Suggestion / スタイル提案',
-    description: 'シーン説明に合う画像スタイルをAIが提案する。Gemini 3.8 Flashから、表示された現行GAモデルの順に試行します。',
+    description: 'シーン説明に合う画像スタイルをAIが提案する。Gemini Heliumから、表示された現行GAモデルの順に試行します。',
     provider: 'Gemini',
     sourceFile: 'src/panorama.js',
     models: GEMINI_TEXT_MODELS
