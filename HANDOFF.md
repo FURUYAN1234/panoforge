@@ -1,3 +1,7 @@
+## v1.6.1 — Gemini Helium (2026-12-27)
+
+# PanoForge v1.6.1
+
 ## Latest gate/spacing correction — 2026-11-14
 
 - Startup API gate: stop hidden and no reserved band. Started workspace: top20px/right12px, minimum44px touch height, 76px reserved band, idle/stopped disabled and active red. An active operation retains access above settings/processing overlays.
